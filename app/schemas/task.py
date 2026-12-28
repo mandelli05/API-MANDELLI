@@ -7,10 +7,10 @@ from pydantic import BaseModel, Field
 
 
 class TaskBase(BaseModel):
-    title: str = Field(..., min_length=1, max_length=200, example="Learn FastAPI")
-    description: Optional[str] = Field(None, example="Study FastAPI documentation and build a project")
-    completed: bool = Field(False, example=False)
-    owner: Optional[str] = Field(None, max_length=100, example="john.doe@example.com")
+    title: str = Field(..., min_length=1, max_length=200, examples=["Learn FastAPI"])
+    description: Optional[str] = Field(None, examples=["Study FastAPI documentation and build a project"])
+    completed: bool = Field(False, examples=[False])
+    owner: Optional[str] = Field(None, max_length=100, examples=["john.doe@example.com"])
 
 
 class TaskCreate(TaskBase):

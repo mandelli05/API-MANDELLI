@@ -59,7 +59,7 @@ def remove(db: Session, *, id: int) -> models.Task:
     """
     Delete a task by ID.
     """
-    obj = db.query(models.Task).get(id)
+    obj = db.get(models.Task, id)
     db.delete(obj)
     db.commit()
     return obj
