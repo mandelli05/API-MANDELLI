@@ -31,6 +31,8 @@ app/
 │   └── task.py
 └── schemas/
     └── task.py
+tests/
+└── test_tasks.py
 ```
 
 ## Requirements
@@ -107,8 +109,11 @@ ENABLE_SWAGGER_UI=True
 ## Running Tests
 
 ```bash
+pip install -r requirements-dev.txt
 pytest
 ```
+
+The tests use an in-memory SQLite database, so they never touch your data.
 
 ## License
 
